@@ -98,9 +98,31 @@ public class LowPointFinder {
         }
     }
 
+    public static void grand_dfs(Map map, float steepness, int row, int column) {
+
+        int currentAltitude = map.getAltitude(row, column);
+
+        // top, left, right, bottom
+        if (row > 0) {  // top
+        }
+        if (column > 0) { // left
+        }
+    }
+
     public static void printLowestPoint(Map map, int iRow, int iColumn) {
         // implement this function (and any necessary helper code);
         // replace the ??? with the correct information
+        System.out.println("Starting position: row = " + iRow + ", column = " + iColumn);
+        System.out.println("Starting position: (" + iRow + ", " + iColumn + ")");
+
+        //int neighbors = List();
+        int altitude = 0;
+        int currentRowIndex = iRow;
+        int currentColumnIndex = iColumn;
+
+        grand_dfs(map, 0, iRow, iColumn);
+
+        // Done.
         System.out.println("The lowest reachable point occurs at "
                            +" ??? "+", "+" ??? "
                            +" with an altitude of "+" ??? ");
