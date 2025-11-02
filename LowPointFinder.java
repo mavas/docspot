@@ -98,12 +98,28 @@ public class LowPointFinder {
         }
     }
 
+    /**
+     * Considers each of the four possible values around the current
+     * coordinate.
+     *
+     * 'Around' means the positions above, below, to the left, and to the
+     * right, of the current coordinate.  It's of course possible that one or
+     * all of the four considerations are at the boundary of the rectangular
+     * map.
+     */
     public static void grand_dfs(Map map, float steepness, int row, int column) {
 
         int currentAltitude = map.getAltitude(row, column);
+        System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude);
 
         // top, left, right, bottom
         if (row > 0) {  // top
+            int value = map.getAltitude(row-1, column);
+            System.out.println("Top = " + value);
+            if (value > currentAltitude) {
+            }
+        } else {
+            System.out.println("The row is less than or equal to zero, and so we can't consider top value.");
         }
         if (column > 0) { // left
         }
@@ -123,7 +139,7 @@ public class LowPointFinder {
         grand_dfs(map, 0, iRow, iColumn);
 
         // Done.
-        System.out.println("The lowest reachable point occurs at "
+        System.out.println("\n\nThe lowest reachable point occurs at "
                            +" ??? "+", "+" ??? "
                            +" with an altitude of "+" ??? ");
     }
