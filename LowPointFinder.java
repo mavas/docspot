@@ -116,12 +116,49 @@ public class LowPointFinder {
         if (row > 0) {  // top
             int value = map.getAltitude(row-1, column);
             System.out.println("Top = " + value);
-            if (value > currentAltitude) {
+            if (value <= currentAltitude) {
+                System.out.println(value + " <= " + currentAltitude);
+            } else {
+                System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            System.out.println("The row is less than or equal to zero, and so we can't consider top value.");
+            System.out.println("\tTop: The row is <= 0, and so we can't consider top value.");
         }
+
+        if (row <= map.getNumRows()) {  // bottom
+            int value = map.getAltitude(row+1, column);
+            System.out.println("Bottom = " + value);
+            if (value <= currentAltitude) {
+                System.out.println(value + " <= " + currentAltitude);
+            } else {
+                System.out.println(value + " > " + currentAltitude);
+            }
+        } else {
+            System.out.println("\tThe row is > " + map.getNumRows() + ", and so we can't consider bottom value.");
+        }
+
         if (column > 0) { // left
+            int value = map.getAltitude(row, column-1);
+            System.out.println("Left = " + value);
+            if (value < currentAltitude) {
+                System.out.println(value + " <= " + currentAltitude);
+            } else {
+                System.out.println(value + " > " + currentAltitude);
+            }
+        } else {
+            System.out.println("\tThe column is <= 0, and so we can't consider left value.");
+        }
+
+        if (column <= map.getNumColumns()) { // right
+            int value = map.getAltitude(row, column+1);
+            System.out.println("Right = " + value);
+            if (value < currentAltitude) {
+                System.out.println(value + " <= " + currentAltitude);
+            } else {
+                System.out.println(value + " > " + currentAltitude);
+            }
+        } else {
+            System.out.println("\tThe column is > 0, and so we can't consider right value.");
         }
     }
 
