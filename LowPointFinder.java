@@ -118,6 +118,7 @@ public class LowPointFinder {
             System.out.println("Top = " + value);
             if (value <= currentAltitude) {
                 System.out.println(value + " <= " + currentAltitude);
+                grand_dfs(map, currentAltitude-value, row-1, column);
             } else {
                 System.out.println(value + " > " + currentAltitude);
             }
@@ -130,6 +131,7 @@ public class LowPointFinder {
             System.out.println("Bottom = " + value);
             if (value <= currentAltitude) {
                 System.out.println(value + " <= " + currentAltitude);
+                grand_dfs(map, currentAltitude-value, row+1, column);
             } else {
                 System.out.println(value + " > " + currentAltitude);
             }
@@ -142,6 +144,7 @@ public class LowPointFinder {
             System.out.println("Left = " + value);
             if (value < currentAltitude) {
                 System.out.println(value + " <= " + currentAltitude);
+                grand_dfs(map, currentAltitude-value, row, column-1);
             } else {
                 System.out.println(value + " > " + currentAltitude);
             }
@@ -154,6 +157,7 @@ public class LowPointFinder {
             System.out.println("Right = " + value);
             if (value < currentAltitude) {
                 System.out.println(value + " <= " + currentAltitude);
+                grand_dfs(map, currentAltitude-value, row, column+1);
             } else {
                 System.out.println(value + " > " + currentAltitude);
             }
