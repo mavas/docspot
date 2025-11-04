@@ -41,6 +41,18 @@ import java.util.Random;
 
 public class LowPointFinder {
 
+    public static class Coordinate {
+        private int x;
+        private int y;
+        private int value;
+
+        public Coordinate(int x, int y, int value) {
+            x = x;
+            y = y;
+            value = value;
+        }
+    }
+
     public static class Map {
         // do not change anything in the Map class unless you are constructing a specific test case
         private int mGrid[][] = null;
@@ -99,19 +111,34 @@ public class LowPointFinder {
     }
 
     /**
-     * Considers each of the four possible values around the current
+     * Considers each of the four possible values/neighbors around the current
      * coordinate.
      *
      * 'Around' means the positions above, below, to the left, and to the
      * right, of the current coordinate.  It's of course possible that one or
      * all of the four considerations are at the boundary of the rectangular
      * map.
+     *
+     * @param map The map object in consideration.  This should mostly only be
+     * READ from, in this function/method (and not modified).
+     *
+     * @param steepness This is the distance, in units, between this current
+     * node and the node that came before it, and called it.  Whichever
+     * direction you came from, it's the distance/difference between there and
+     * here.
+     *
+     * @param row The current row index coordinate (0-based) that we're at
+     * right now.  Shouldn't be modified by this method and only read from.
+     *
+     * @param column The current column index coordinate (0-based) that we're
+     * at right now.  Shouldn't be modified by this method and only read from.
      */
-    public static void grand_dfs(Map map, float steepness, int row, int column) {
+    public static Coordinate grand_dfs(Map map, float steepness, int row, int column) {
 
         boolean foundOne = false;
         int currentAltitude = map.getAltitude(row, column);
         System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude + " [" + steepness + "]");
+        //Coordinate top = Coordinate(0, 0);
 
         // top, left, right, bottom
         if (row > 0) {  // top
@@ -172,7 +199,10 @@ public class LowPointFinder {
 
         if (foundOne == false) {
             System.out.println("On iteration where we've found NONE!");
+            //return Coordinate(row, column);
         }
+
+        return new Coordinate(row, column, map.getAltitude(row, column));
     }
 
     public static void printLowestPoint(Map map, int iRow, int iColumn) {
@@ -186,11 +216,11 @@ public class LowPointFinder {
         int currentRowIndex = iRow;
         int currentColumnIndex = iColumn;
 
-        grand_dfs(map, 0, iRow, iColumn);
+        Coordinate result = grand_dfs(map, 0, iRow, iColumn);
 
         // Done.
         System.out.println("\n\nThe lowest reachable point occurs at "
-                           +" ??? "+", "+" ??? "
+                           + result.x +", "+ result.y
                            +" with an altitude of "+" ??? ");
     }
 
