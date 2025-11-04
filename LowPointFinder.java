@@ -109,14 +109,16 @@ public class LowPointFinder {
      */
     public static void grand_dfs(Map map, float steepness, int row, int column) {
 
+        boolean foundOne = false;
         int currentAltitude = map.getAltitude(row, column);
-        System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude);
+        System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude + " [" + steepness + "]");
 
         // top, left, right, bottom
         if (row > 0) {  // top
             int value = map.getAltitude(row-1, column);
             System.out.println("Top = " + value);
             if (value <= currentAltitude) {
+                foundOne = true;
                 System.out.println(value + " <= " + currentAltitude);
                 grand_dfs(map, currentAltitude-value, row-1, column);
             } else {
@@ -130,6 +132,7 @@ public class LowPointFinder {
             int value = map.getAltitude(row+1, column);
             System.out.println("Bottom = " + value);
             if (value <= currentAltitude) {
+                foundOne = true;
                 System.out.println(value + " <= " + currentAltitude);
                 grand_dfs(map, currentAltitude-value, row+1, column);
             } else {
@@ -143,6 +146,7 @@ public class LowPointFinder {
             int value = map.getAltitude(row, column-1);
             System.out.println("Left = " + value);
             if (value < currentAltitude) {
+                foundOne = true;
                 System.out.println(value + " <= " + currentAltitude);
                 grand_dfs(map, currentAltitude-value, row, column-1);
             } else {
@@ -156,6 +160,7 @@ public class LowPointFinder {
             int value = map.getAltitude(row, column+1);
             System.out.println("Right = " + value);
             if (value < currentAltitude) {
+                foundOne = true;
                 System.out.println(value + " <= " + currentAltitude);
                 grand_dfs(map, currentAltitude-value, row, column+1);
             } else {
@@ -163,6 +168,10 @@ public class LowPointFinder {
             }
         } else {
             System.out.println("\tThe column is > 0, and so we can't consider right value.");
+        }
+
+        if (foundOne == false) {
+            System.out.println("On iteration where we've found NONE!");
         }
     }
 
