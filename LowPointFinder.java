@@ -126,7 +126,7 @@ public class LowPointFinder {
             System.out.println("\tTop: The row is <= 0, and so we can't consider top value.");
         }
 
-        if (row <= map.getNumRows()) {  // bottom
+        if ((row+1) < map.getNumRows()) {  // bottom
             int value = map.getAltitude(row+1, column);
             System.out.println("Bottom = " + value);
             if (value <= currentAltitude) {
@@ -152,7 +152,7 @@ public class LowPointFinder {
             System.out.println("\tThe column is <= 0, and so we can't consider left value.");
         }
 
-        if (column <= map.getNumColumns()) { // right
+        if ((column+1) < map.getNumColumns()) { // right
             int value = map.getAltitude(row, column+1);
             System.out.println("Right = " + value);
             if (value < currentAltitude) {
