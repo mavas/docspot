@@ -47,9 +47,9 @@ public class LowPointFinder {
         private int value;
 
         public Coordinate(int x, int y, int value) {
-            x = x;
-            y = y;
-            value = value;
+            this.x = x;
+            this.y = y;
+            this.value = value;
         }
 
         @Override
