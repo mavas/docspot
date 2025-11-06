@@ -239,15 +239,16 @@ public class LowPointFinder {
         // If all of the above never found a neighbor less than or equal to the
         // current node/coordinate:
         if (foundOne == false) {
-            System.out.println("On iteration where we've found no traversable neighbors!  Returning from recursive call..");
-            //return Coordinate(row, column);
-        } else {
+            System.out.println("On iteration where we've found no traversable neighbors!");
+        } else { // otherwise, there was at least one traversable neighbor discovered:
             System.out.println("TOP   : " + top);
             System.out.println("BOTTOM: " + bottom);
             System.out.println("LEFT  : " + left);
             System.out.println("RIGHT : " + right);
         }
 
+        // ..
+        System.out.println("Returning from recursive call..");
         return current;
     }
 
