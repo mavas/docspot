@@ -166,7 +166,6 @@ public class LowPointFinder {
         // top, left, right, bottom
         if (row > 0) {  // top
             int value = map.getAltitude(row-1, column);
-            //System.out.println("\t" * depth + "Top = " + value);
             indentPrint(depth);
             System.out.println("Top = " + value);
             if (value <= currentAltitude) {
@@ -240,7 +239,7 @@ public class LowPointFinder {
         // If all of the above never found a neighbor less than or equal to the
         // current node/coordinate:
         if (foundOne == false) {
-            System.out.println("On iteration where we've found NONE!");
+            System.out.println("On iteration where we've found no traversable neighbors!  Returning from recursive call..");
             //return Coordinate(row, column);
         } else {
             System.out.println("TOP   : " + top);
