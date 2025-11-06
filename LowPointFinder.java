@@ -258,11 +258,7 @@ public class LowPointFinder {
         System.out.println("Starting position: row = " + iRow + ", column = " + iColumn);
         System.out.println("Starting position: (" + iRow + ", " + iColumn + ")");
 
-        //int neighbors = List();
-        int altitude = 0;
-        int currentRowIndex = iRow;
-        int currentColumnIndex = iColumn;
-
+        // ..
         Coordinate result = grand_dfs(map, 0, 0, iRow, iColumn);
 
         // Done.
