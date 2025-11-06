@@ -51,6 +51,11 @@ public class LowPointFinder {
             y = y;
             value = value;
         }
+
+        @Override
+        public String toString() {
+            return "(" + x + ", " + y + ") " + value;
+        }
     }
 
     public static class Map {
@@ -108,6 +113,10 @@ public class LowPointFinder {
                 }
             }
         }
+
+        public Map(int[][] matrix) {
+            mGrid = matrix;
+        }
     }
 
     /**
@@ -127,82 +136,146 @@ public class LowPointFinder {
      * direction you came from, it's the distance/difference between there and
      * here.
      *
+     * @param depth The recursive depth we are at (since this is a recursive
+     * method/function).  Starts at zero and increments by one for each
+     * recursive depth explored.
+     *
      * @param row The current row index coordinate (0-based) that we're at
      * right now.  Shouldn't be modified by this method and only read from.
      *
      * @param column The current column index coordinate (0-based) that we're
      * at right now.  Shouldn't be modified by this method and only read from.
      */
-    public static Coordinate grand_dfs(Map map, float steepness, int row, int column) {
+    public static Coordinate grand_dfs(Map map, float steepness, int depth, int row, int column) {
 
         boolean foundOne = false;
         int currentAltitude = map.getAltitude(row, column);
-        System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude + " [" + steepness + "]");
-        //Coordinate top = Coordinate(0, 0);
+        System.out.println("Current coordinate: (" + row + ", " + column + ") = " + currentAltitude + " [" + steepness + "] " + depth);
+        Coordinate current = new Coordinate(row, column, currentAltitude);
+        Coordinate top = null;
+        Coordinate bottom = null;
+        Coordinate left = null;
+        Coordinate right = null;
 
         // top, left, right, bottom
         if (row > 0) {  // top
             int value = map.getAltitude(row-1, column);
+            //System.out.println("\t" * depth + "Top = " + value);
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
             System.out.println("Top = " + value);
             if (value <= currentAltitude) {
                 foundOne = true;
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " <= " + currentAltitude);
-                grand_dfs(map, currentAltitude-value, row-1, column);
+                top = grand_dfs(map, currentAltitude-value, depth+1, row-1, column);
             } else {
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            System.out.println("\tTop: The row is <= 0, and so we can't consider top value.");
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
+            System.out.println("Top: The row is <= 0, and so we can't consider top value.");
         }
 
         if ((row+1) < map.getNumRows()) {  // bottom
             int value = map.getAltitude(row+1, column);
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
             System.out.println("Bottom = " + value);
             if (value <= currentAltitude) {
                 foundOne = true;
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " <= " + currentAltitude);
-                grand_dfs(map, currentAltitude-value, row+1, column);
+                bottom = grand_dfs(map, currentAltitude-value, depth+1, row+1, column);
             } else {
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            System.out.println("\tThe row is > " + map.getNumRows() + ", and so we can't consider bottom value.");
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
+            System.out.println("The row is > " + map.getNumRows() + ", and so we can't consider bottom value.");
         }
 
         if (column > 0) { // left
             int value = map.getAltitude(row, column-1);
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
             System.out.println("Left = " + value);
             if (value < currentAltitude) {
                 foundOne = true;
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " <= " + currentAltitude);
-                grand_dfs(map, currentAltitude-value, row, column-1);
+                left = grand_dfs(map, currentAltitude-value, depth+1, row, column-1);
             } else {
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            System.out.println("\tThe column is <= 0, and so we can't consider left value.");
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
+            System.out.println("The column is <= 0, and so we can't consider left value.");
         }
 
         if ((column+1) < map.getNumColumns()) { // right
             int value = map.getAltitude(row, column+1);
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
             System.out.println("Right = " + value);
             if (value < currentAltitude) {
                 foundOne = true;
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " <= " + currentAltitude);
-                grand_dfs(map, currentAltitude-value, row, column+1);
+                right = grand_dfs(map, currentAltitude-value, depth+1, row, column+1);
             } else {
+                for (int i = 0; i <= depth; i++) {
+                    System.out.print("\t");
+                }
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            System.out.println("\tThe column is > 0, and so we can't consider right value.");
+            for (int i = 0; i <= depth; i++) {
+                System.out.print("\t");
+            }
+            System.out.println("The column is > width of rectangle (" + map.getNumColumns() + "), and so we can't consider right value.");
         }
 
+        // If all of the above never found a neighbor less than or equal to the
+        // current node/coordinate:
         if (foundOne == false) {
             System.out.println("On iteration where we've found NONE!");
             //return Coordinate(row, column);
+        } else {
+            System.out.println("TOP   : " + top);
+            System.out.println("BOTTOM: " + bottom);
+            System.out.println("LEFT  : " + left);
+            System.out.println("RIGHT : " + right);
         }
 
-        return new Coordinate(row, column, map.getAltitude(row, column));
+        return current;
     }
 
     public static void printLowestPoint(Map map, int iRow, int iColumn) {
@@ -216,18 +289,22 @@ public class LowPointFinder {
         int currentRowIndex = iRow;
         int currentColumnIndex = iColumn;
 
-        Coordinate result = grand_dfs(map, 0, iRow, iColumn);
+        Coordinate result = grand_dfs(map, 0, 0, iRow, iColumn);
 
         // Done.
         System.out.println("\n\nThe lowest reachable point occurs at "
                            + result.x +", "+ result.y
-                           +" with an altitude of "+" ??? ");
+                           +" with an altitude of "+ result.value);
     }
 
     // usage: java LowPointFinder [row] [column]
    //    for example: java LowPointFinder 1 9
     public static void main(String args[]) {
-        Map map = new Map(10, 10, 0);
+        //Map map = new Map(10, 10, 0);
+        //Map map = new Map(4, 4, 0);
+        //Map map = new Map(10, 10, 0);
+        int[][] matrix = {{67, 72, 93, 5}, {38, 53, 71, 48}, {64, 56, 52, 44}, {44, 51, 57, 49}};
+        Map map = new Map(matrix);
         map.printMap();
         printLowestPoint(map, Integer.parseInt(args[0]), Integer.parseInt(args[1]));
     }
