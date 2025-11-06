@@ -119,6 +119,12 @@ public class LowPointFinder {
         }
     }
 
+    public static void indentPrint(int depth) {
+        for (int i = 0; i <= depth; i++) {
+            System.out.print("\t");
+        }
+    }
+
     /**
      * Considers each of the four possible values/neighbors around the current
      * coordinate.
@@ -161,105 +167,73 @@ public class LowPointFinder {
         if (row > 0) {  // top
             int value = map.getAltitude(row-1, column);
             //System.out.println("\t" * depth + "Top = " + value);
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("Top = " + value);
             if (value <= currentAltitude) {
                 foundOne = true;
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " <= " + currentAltitude);
                 top = grand_dfs(map, currentAltitude-value, depth+1, row-1, column);
             } else {
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("Top: The row is <= 0, and so we can't consider top value.");
         }
 
         if ((row+1) < map.getNumRows()) {  // bottom
             int value = map.getAltitude(row+1, column);
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("Bottom = " + value);
             if (value <= currentAltitude) {
                 foundOne = true;
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " <= " + currentAltitude);
                 bottom = grand_dfs(map, currentAltitude-value, depth+1, row+1, column);
             } else {
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("The row is > " + map.getNumRows() + ", and so we can't consider bottom value.");
         }
 
         if (column > 0) { // left
             int value = map.getAltitude(row, column-1);
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("Left = " + value);
             if (value < currentAltitude) {
                 foundOne = true;
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " <= " + currentAltitude);
                 left = grand_dfs(map, currentAltitude-value, depth+1, row, column-1);
             } else {
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("The column is <= 0, and so we can't consider left value.");
         }
 
         if ((column+1) < map.getNumColumns()) { // right
             int value = map.getAltitude(row, column+1);
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("Right = " + value);
             if (value < currentAltitude) {
                 foundOne = true;
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " <= " + currentAltitude);
                 right = grand_dfs(map, currentAltitude-value, depth+1, row, column+1);
             } else {
-                for (int i = 0; i <= depth; i++) {
-                    System.out.print("\t");
-                }
+                indentPrint(depth);
                 System.out.println(value + " > " + currentAltitude);
             }
         } else {
-            for (int i = 0; i <= depth; i++) {
-                System.out.print("\t");
-            }
+            indentPrint(depth);
             System.out.println("The column is > width of rectangle (" + map.getNumColumns() + "), and so we can't consider right value.");
         }
 
